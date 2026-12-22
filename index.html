@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starter Duel</title>
+<link rel="icon" href="data:,">
+<style>
+body {margin:0;background:#101821;color:#fff2cc;font:16px system-ui}
+canvas {display:block;width:100vw;height:100dvh;touch-action:none}
+#boot,aside {position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#142733}
+progress {accent-color:#d7a85b;width:235px}
+aside {display:none}
+@media (orientation:portrait) and (pointer:coarse) {aside {display:grid}}
+</style>
+<canvas id="table" tabindex="0"></canvas>
+<div id="boot"><h2>Starter Duel</h2><progress max="1" value="0"></progress><p>กำลังเตรียมกระดาน…</p></div>
+<aside>หมุนโทรศัพท์เป็นแนวนอนเพื่อเล่น</aside>
+<script src="Build/Web.loader.js"></script>
+<script>
+const table=document.querySelector('canvas'), boot=document.querySelector('#boot');
+createUnityInstance(table,{
+ dataUrl:"Build/Web.data",
+ frameworkUrl:"Build/Web.framework.js",
+ codeUrl:"Build/Web.wasm",
+ streamingAssetsUrl:"StreamingAssets",
+ companyName:"CardDemo",productName:"Starter Duel",productVersion:"1.0",
+ devicePixelRatio:Math.min(devicePixelRatio,1.5)
+},n=>boot.querySelector('progress').value=n).then(()=>{boot.remove();table.focus()})
+ .catch(e=>boot.textContent=String(e));
+</script>
+</html>
