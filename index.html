@@ -11,55 +11,13 @@ canvas {display:block;width:100vw;height:100dvh;touch-action:none}
 progress {accent-color:#d7a85b;width:235px}
 aside {display:none}
 @media (orientation:portrait) and (pointer:coarse) {aside {display:grid}}
+#loadingArt{position:fixed;bottom:1em;left:1em;color:#ffdf9e;background:#142733ea;padding:.5em 1em;border-radius:5px;pointer-events:none}
+button{font:inherit;color:#fff3d2;border:1px solid #d7a85b;background:#174d4b;padding:.55em;cursor:pointer}
 </style>
 <canvas id="table" tabindex="0"></canvas>
-<div id="boot"><h2>Starter Duel</h2><progress max="1" value="0"></progress><p>กำลังเตรียมกระดาน…</p></div>
+<div id="boot"><h2>Starter Duel</h2><progress max="1"></progress><p>กำลังเตรียมกระดาน…</p><button hidden>ลองอีกครั้ง</button></div>
 <aside>หมุนโทรศัพท์เป็นแนวนอนเพื่อเล่น</aside>
-<script src="Build/Web.loader.js?v=realms52"></script>
-<script>
-const table=document.querySelector('canvas'), boot=document.querySelector('#boot');
-const sizes=[82117139,82117139,82117139,82117139,82117137],total=410585693;
-const bar=boot.querySelector('progress'), statusLine=boot.querySelector('p');
-async function start(){
- const chunks=[];
- let loaded=0;
- for(let i=0;i<sizes.length;i++){
-  const r=await fetch("Build/Web.data."+i+"?v=realms52");
-  if(!r.ok)throw Error("Game data "+i+" HTTP "+r.status);
-  const reader=r.body.getReader();
-  let count=0;
-  while(true){
-   const {done,value}=await reader.read();
-   if(done)break;
-   count+=value.length;loaded+=value.length;chunks.push(value);
-   bar.value=.9*loaded/total;
-   statusLine.textContent="กำลังโหลดเกม "+Math.floor(loaded/1e6)+" / "+Math.ceil(total/1e6)+" MB";
-  }
-  if(count!==sizes[i])throw Error("Incomplete game data "+i);
- }
- const data=URL.createObjectURL(new Blob(chunks));
- chunks.length=0;
- statusLine.textContent="กำลังเตรียมกระดาน…";
- try{
- await createUnityInstance(table,{
- dataUrl:data,
- frameworkUrl:"Build/Web.framework.js?v=realms52",
- codeUrl:"Build/Web.wasm?v=realms52",
- streamingAssetsUrl:"StreamingAssets",
- companyName:"CardDemo",productName:"Starter Duel",productVersion:"1.0",
- devicePixelRatio:Math.min(devicePixelRatio,1.5)
-},n=>bar.value=.9+.1*n);
- boot.remove();table.focus();
- }finally{URL.revokeObjectURL(data)}
-}
-start()
- .catch(e=>boot.textContent=String(e));
-</script>
-</html>
-
-
-
-
-
-
-
+<div id="loadingArt" hidden>กำลังโหลดภาพ…</div>
+<script defer src="art.js?v=a6e6affe6570"></script>
+<script defer src="Build/Web.loader.js?v=a6e6affe6570"></script>
+<script defer src="boot.js?v=a6e6affe6570"></script>
