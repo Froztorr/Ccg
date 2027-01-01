@@ -24,9 +24,9 @@ async function launch(){
  step('กำลังโหลดตัวเกม…');
  if(!window.worldArt||typeof createUnityInstance!=='function')throw Error('โหลดไฟล์เริ่มเกมไม่ครบ');
  await createUnityInstance(table,{
-  dataUrl:'Build/Web.data?v=a6e6affe6570',
-  frameworkUrl:'Build/Web.framework.js?v=a6e6affe6570',
-  codeUrl:'Build/Web.wasm?v=a6e6affe6570',
+  dataUrl:'Build/Web.data?v=4ed1182bbb8a',
+  frameworkUrl:'Build/Web.framework.js?v=4ed1182bbb8a',
+  codeUrl:'Build/Web.wasm?v=4ed1182bbb8a',
   streamingAssetsUrl:'StreamingAssets',companyName:'CardDemo',productName:'Starter Duel',productVersion:'1.0',
   devicePixelRatio:Math.min(devicePixelRatio,navigator.maxTouchPoints?1.15:1.5),
   cacheControl:()=> 'no-store'
